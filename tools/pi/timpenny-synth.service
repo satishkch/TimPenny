@@ -1,0 +1,20 @@
+# FluidSynth as a systemd *user* service, playing through PipeWire.
+# For Raspberry Pi OS with the desktop; see docs/host-audio-pi.md.
+# Install to ~/.config/systemd/user/ and: systemctl --user enable --now timpenny-synth
+[Unit]
+Description=TimPenny timpani synth (FluidSynth via PipeWire)
+After=pipewire.service wireplumber.service
+Wants=pipewire.service wireplumber.service
+
+[Service]
+# About 2.7 ms of buffering; PipeWire's default is ~21 ms. Use 256/48000 if it clicks.
+Environment=PIPEWIRE_LATENCY=128/48000
+ExecStart=/usr/bin/fluidsynth -is -a pipewire -m alsa_seq \
+    -r 48000 -z 128 -g 0.8 \
+    -o midi.autoconnect=1 -o synth.polyphony=64 \
+    /usr/local/share/soundfonts/GeneralUser-GS.sf2
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

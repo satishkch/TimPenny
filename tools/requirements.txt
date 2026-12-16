@@ -1,0 +1,6 @@
+pyserial>=3.5
+numpy
+matplotlib
+mido          # midi_monitor.py
+python-rtmidi # midi_monitor.py (mido backend)
+sounddevice   # latency_audio.py (microphone)

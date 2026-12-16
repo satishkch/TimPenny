@@ -1,0 +1,27 @@
+# ESP-IDF
+build/
+build-*/
+managed_components/
+sdkconfig
+sdkconfig.old
+dependencies.lock
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+tools/.build/
+
+# Captures
+captures/
+*.bin
+*.csv
+!partitions.csv
+
+# macOS / editors
+.DS_Store
+.vscode/
+.claude/settings.local.json
+
+# Local notes
+docs/illustration-briefs.md

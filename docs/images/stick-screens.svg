@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 730" width="660" height="730" font-family="Montserrat, Helvetica, Arial, sans-serif">
+  <!-- Mockup of the stick's 172x640 screens (Waveshare ESP32-S3-Touch-LCD-3.49 V2), drawn from stick/main/ui.c -->
+  <rect width="660" height="730" fill="#ffffff"/>
+
+  <!-- ============ 1. Power-on picker ============ -->
+  <g transform="translate(30,40)">
+    <rect x="-6" y="-6" width="184" height="652" rx="16" fill="#2b2b2b"/>
+    <rect width="172" height="640" rx="10" fill="#000"/>
+    <text x="86" y="46" font-size="24" fill="#fff" text-anchor="middle">TimPenny</text>
+    <text x="86" y="102" font-size="12" fill="#8A8A8A" text-anchor="middle">Instrument</text>
+    <rect x="11" y="110" width="150" height="46" rx="8" fill="#2F6FD6"/><text x="86" y="139" font-size="15" fill="#fff" text-anchor="middle">Timpani</text>
+    <text x="86" y="202" font-size="12" fill="#8A8A8A" text-anchor="middle">Which hand?</text>
+    <rect x="11" y="210" width="150" height="46" rx="8" fill="#2F6FD6"/><text x="86" y="239" font-size="15" fill="#fff" text-anchor="middle">Left - Tim</text>
+    <rect x="11" y="264" width="150" height="46" rx="8" fill="#2A2A2A"/><text x="86" y="293" font-size="15" fill="#fff" text-anchor="middle">Right - Penny</text>
+    <rect x="11" y="400" width="150" height="60" rx="8" fill="#2A2A2A"/><text x="86" y="436" font-size="18" fill="#fff" text-anchor="middle">Start</text>
+    <text x="86" y="486" font-size="12" fill="#8A8A8A" text-anchor="middle">starting in 5 s</text>
+  </g>
+  <text x="116" y="22" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">1. Power on</text>
+  <text x="116" y="704" font-size="11" fill="#555" text-anchor="middle">Pick the hand. It starts by</text>
+  <text x="116" y="718" font-size="11" fill="#555" text-anchor="middle">itself after 6 s, or on a hit.</text>
+
+  <!-- ============ 2. Playing ============ -->
+  <g transform="translate(244,40)">
+    <rect x="-6" y="-6" width="184" height="652" rx="16" fill="#2b2b2b"/>
+    <rect width="172" height="640" rx="10" fill="#000"/>
+    <text x="86" y="66" font-size="42" fill="#fff" text-anchor="middle">Tim</text>
+    <text x="86" y="100" font-size="12" fill="#8A8A8A" text-anchor="middle">left hand - timpani</text>
+    <text x="86" y="147" font-size="16" fill="#3CCB5A" text-anchor="middle">Hub linked</text>
+    <text x="86" y="174" font-size="12" fill="#8A8A8A" text-anchor="middle">battery 97%  4.14 V</text>
+    <rect x="16" y="230" width="140" height="140" rx="16" fill="#E0533D"/>
+    <text x="86" y="316" font-size="44" font-weight="bold" fill="#fff" text-anchor="middle">G2</text>
+    <text x="86" y="407" font-size="16" fill="#fff" text-anchor="middle">drum 1 of 2</text>
+    <text x="86" y="434" font-size="12" fill="#8A8A8A" text-anchor="middle">velocity 87</text>
+    <text x="86" y="487" font-size="16" fill="#fff" text-anchor="middle">pad mode</text>
+    <text x="86" y="522" font-size="16" fill="#FFA028" text-anchor="middle">damp G2</text>
+    <text font-size="11" fill="#8A8A8A" text-anchor="middle">
+      <tspan x="86" y="560">hold BOOT 1 s:</tspan>
+      <tspan x="86" y="575">straight ahead = here</tspan>
+      <tspan x="86" y="600">setup: lay flat,</tspan>
+      <tspan x="86" y="615">hold screen 2 s</tspan>
+    </text>
+  </g>
+  <text x="330" y="22" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">2. Playing</text>
+  <text x="330" y="704" font-size="11" fill="#555" text-anchor="middle">The badge flashes the drum just hit;</text>
+  <text x="330" y="718" font-size="11" fill="#555" text-anchor="middle">the touchscreen is locked.</text>
+
+  <!-- ============ 3. Setup ============ -->
+  <g transform="translate(458,40)">
+    <rect x="-6" y="-6" width="184" height="652" rx="16" fill="#2b2b2b"/>
+    <rect width="172" height="640" rx="10" fill="#000"/>
+    <text x="86" y="36" font-size="24" fill="#fff" text-anchor="middle">Setup</text>
+    <text x="86" y="74" font-size="12" fill="#8A8A8A" text-anchor="middle">Hand</text>
+    <rect x="11" y="82" width="150" height="46" rx="8" fill="#2F6FD6"/><text x="86" y="111" font-size="15" fill="#fff" text-anchor="middle">Left - Tim</text>
+    <rect x="11" y="136" width="150" height="46" rx="8" fill="#2A2A2A"/><text x="86" y="165" font-size="15" fill="#fff" text-anchor="middle">Right - Penny</text>
+    <text x="86" y="210" font-size="12" fill="#8A8A8A" text-anchor="middle">Mode</text>
+    <rect x="11" y="218" width="71" height="46" rx="8" fill="#2F6FD6"/><text x="46" y="247" font-size="15" fill="#fff" text-anchor="middle">Pad</text>
+    <rect x="90" y="218" width="71" height="46" rx="8" fill="#2A2A2A"/><text x="125" y="247" font-size="15" fill="#fff" text-anchor="middle">Air</text>
+    <text x="86" y="292" font-size="12" fill="#8A8A8A" text-anchor="middle">Sensitivity</text>
+    <rect x="11" y="300" width="50" height="50" rx="8" fill="#2A2A2A"/><text x="36" y="333" font-size="24" fill="#fff" text-anchor="middle">−</text>
+    <text x="86" y="335" font-size="24" fill="#fff" text-anchor="middle">3</text>
+    <rect x="111" y="300" width="50" height="50" rx="8" fill="#2A2A2A"/><text x="136" y="333" font-size="24" fill="#fff" text-anchor="middle">+</text>
+    <text font-size="11" fill="#8A8A8A" text-anchor="middle"><tspan x="86" y="372">1 = hard strokes only</tspan><tspan x="86" y="387">5 = lightest touch</tspan></text>
+    <text x="86" y="442" font-size="12" fill="#8A8A8A" text-anchor="middle">instrument: timpani</text>
+    <rect x="11" y="520" width="150" height="60" rx="8" fill="#2A2A2A"/><text x="86" y="556" font-size="18" fill="#fff" text-anchor="middle">Done</text>
+    <text x="86" y="608" font-size="12" fill="#8A8A8A" text-anchor="middle">playing locks it again</text>
+  </g>
+  <text x="544" y="22" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">3. Setup</text>
+  <text x="544" y="704" font-size="11" fill="#555" text-anchor="middle">Each tap applies at once</text>
+  <text x="544" y="718" font-size="11" fill="#555" text-anchor="middle">and is kept over power off.</text>
+</svg>

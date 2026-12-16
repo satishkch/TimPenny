@@ -1,0 +1,14 @@
+menu "TimPenny stick"
+
+config TP_IMU_POLL_US
+    int "IMU poll period (us)"
+    default 300
+    range 300 5000
+    help
+        How often to ask the IMU for a new sample. An empty poll is a cheap
+        1-byte read. In locking mode a sample must be fully read (~0.6 ms)
+        before the next one lands (1115 us at 896.8 Hz), so the poll must
+        notice it quickly: with the radio busy, 500 us lost 1.4 % of samples
+        and 300 us lost none (measured).
+
+endmenu

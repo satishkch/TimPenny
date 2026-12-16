@@ -1,0 +1,71 @@
+#!/bin/sh
+# timpenny-audio: choose where the Pi's sound goes.
+#
+#   timpenny-audio          same as "auto"
+#   timpenny-audio auto     Bluetooth speaker if it is connected, else the 3.5 mm jack
+#   timpenny-audio bt       Bluetooth speaker (connects a paired speaker if needed)
+#   timpenny-audio aux      3.5 mm jack, even if the Bluetooth speaker is connected
+#   timpenny-audio status   list the outputs; * marks the one in use
+#
+# The Pi 4's jack can't tell whether a cable is plugged in, so "auto" goes by
+# the Bluetooth speaker: connected -> Bluetooth, not connected -> jack.
+# After "auto" or "bt" picks Bluetooth, PipeWire keeps following it: sound
+# falls back to the jack when the speaker switches off, and returns to the
+# speaker when it reconnects. "aux" pins the jack until you run "auto" or "bt".
+set -eu
+
+# Audio sinks as "<id> <node name> <*|->", from wpctl status -n.
+sinks() {
+	wpctl status -n | awk '
+		/^Audio/ { a = 1; next }
+		/^(Video|Settings)/ { a = 0 }
+		a && /Sinks:/ { s = 1; next }
+		a && /(Sources|Filters|Streams):/ { s = 0 }
+		a && s && match($0, /[0-9]+\. [^ ]+/) {
+			x = substr($0, RSTART, RLENGTH); sub(/\. /, " ", x)
+			print x, (index(substr($0, 1, RSTART), "*") ? "*" : "-")
+		}'
+}
+
+sink_id() { sinks | awk -v p="$1" '$2 ~ p { print $1; exit }'; }
+
+use() { # $1 = id, $2 = label
+	wpctl set-default "$1"
+	wpctl set-mute "$1" 0
+	echo "sound -> $2"
+}
+
+aux() {
+	id=$(sink_id bcm2835)
+	[ -n "$id" ] || { echo "no 3.5 mm jack output found; try: timpenny-audio status" >&2; exit 1; }
+	use "$id" "3.5 mm jack"
+}
+
+speaker_mac() { # first paired device that takes audio
+	for mac in $(bluetoothctl devices Paired | awk '{ print $2 }'); do
+		if bluetoothctl info "$mac" | grep -q 'UUID: Audio Sink'; then echo "$mac"; return; fi
+	done
+}
+
+bt() {
+	id=$(sink_id bluez_output)
+	if [ -z "$id" ]; then
+		mac=$(speaker_mac)
+		[ -n "$mac" ] || { echo "no paired Bluetooth speaker; pair it first with bluetoothctl" >&2; exit 1; }
+		bluetoothctl trust "$mac" >/dev/null # reconnects on its own after this
+		echo "connecting to $mac ..."
+		bluetoothctl connect "$mac" >/dev/null 2>&1 || true
+		n=0
+		while [ -z "$id" ] && [ $n -lt 10 ]; do sleep 1; n=$((n + 1)); id=$(sink_id bluez_output); done
+		[ -n "$id" ] || { echo "speaker didn't connect; is it on and in pairing range?" >&2; exit 1; }
+	fi
+	use "$id" "Bluetooth speaker"
+}
+
+case "${1:-auto}" in
+auto) if [ -n "$(sink_id bluez_output)" ]; then bt; else aux; fi ;;
+bt | bluetooth) bt ;;
+aux | jack) aux ;;
+status) sinks | awk '{ printf "%s %4s  %s\n", $3, $1, $2 }' ;;
+*) sed -n '2,14s/^# \{0,1\}//p' "$0"; exit 2 ;;
+esac

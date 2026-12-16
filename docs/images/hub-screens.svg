@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 320" width="840" height="320" font-family="Montserrat, Helvetica, Arial, sans-serif">
+  <!-- Mockup of the Hub's 240x240 screens (Waveshare ESP32-S3-Touch-LCD-1.54), drawn from receiver/main/hub_display.c -->
+  <rect width="840" height="320" fill="#ffffff"/>
+
+  <!-- ============ 1. Home ============ -->
+  <g transform="translate(30,40)">
+    <rect x="-6" y="-6" width="252" height="252" rx="18" fill="#2b2b2b"/>
+    <rect width="240" height="240" rx="12" fill="#101418"/>
+    <text x="120" y="27" font-size="24" font-weight="bold" fill="#FFB347" text-anchor="middle">TimPenny Hub</text>
+    <text x="120" y="53" font-size="12" fill="#3DDC84" text-anchor="middle">USB MIDI connected</text>
+    <!-- Tim card: linked -->
+    <rect x="8" y="62" width="108" height="112" rx="10" fill="#1E5A3A" stroke="#3DDC84" stroke-width="2"/>
+    <text x="62" y="92" font-size="24" fill="#ffffff" text-anchor="middle">Tim</text>
+    <text x="62" y="110" font-size="12" fill="#8A949E" text-anchor="middle">left</text>
+    <text x="62" y="130" font-size="12" fill="#ffffff" text-anchor="middle">▮ 97%</text>
+    <text x="62" y="162" font-size="17" fill="#3DDC84" text-anchor="middle">linked</text>
+    <!-- Penny card: flashing in the drum's colour on a hit -->
+    <rect x="124" y="62" width="108" height="112" rx="10" fill="#3D8BE0" stroke="#3D8BE0" stroke-width="2"/>
+    <text x="178" y="92" font-size="24" fill="#ffffff" text-anchor="middle">Penny</text>
+    <text x="178" y="110" font-size="12" fill="#ffffff" text-anchor="middle">right</text>
+    <text x="178" y="130" font-size="12" fill="#ffffff" text-anchor="middle">▮ 98%</text>
+    <text x="178" y="162" font-size="17" fill="#ffffff" text-anchor="middle">C3</text>
+    <!-- Drum bar (tap: Drums screen) -->
+    <rect x="8" y="184" width="224" height="50" rx="10" fill="#2A3440"/>
+    <circle cx="44" cy="209" r="20" fill="#E0533D"/><text x="44" y="213" font-size="12" fill="#fff" text-anchor="middle">G2</text>
+    <circle cx="94" cy="209" r="20" fill="#3D8BE0"/><text x="94" y="213" font-size="12" fill="#fff" text-anchor="middle">C3</text>
+    <circle cx="146" cy="209" r="20" fill="#4CC27A"/><text x="146" y="213" font-size="12" fill="#fff" text-anchor="middle">D3</text>
+    <circle cx="196" cy="209" r="20" fill="#D9B43A"/><text x="196" y="213" font-size="12" fill="#fff" text-anchor="middle">E3</text>
+  </g>
+  <text x="150" y="20" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">1. Home</text>
+  <text x="150" y="304" font-size="11" fill="#555" text-anchor="middle">Penny's card flashes blue: it just hit C3.</text>
+  <text x="150" y="318" font-size="11" fill="#555" text-anchor="middle">Tap the drums at the bottom to change them.</text>
+
+  <!-- ============ 2. Drums ============ -->
+  <g transform="translate(300,40)">
+    <rect x="-6" y="-6" width="252" height="252" rx="18" fill="#2b2b2b"/>
+    <rect width="240" height="240" rx="12" fill="#101418"/>
+    <rect x="8" y="8" width="72" height="38" rx="8" fill="#2A3440"/><text x="44" y="34" font-size="18" fill="#E8E8E8" text-anchor="middle">2</text>
+    <rect x="84" y="8" width="72" height="38" rx="8" fill="#2A3440"/><text x="120" y="34" font-size="18" fill="#E8E8E8" text-anchor="middle">3</text>
+    <rect x="160" y="8" width="72" height="38" rx="8" fill="#FFB347"/><text x="196" y="34" font-size="18" fill="#2A1A00" text-anchor="middle">4</text>
+    <!-- 4 drums in a shallow arc, left to right -->
+    <circle cx="30" cy="140" r="26" fill="#E0533D"/><text x="30" y="146" font-size="17" fill="#fff" text-anchor="middle">G2</text>
+    <circle cx="90" cy="114" r="26" fill="#3D8BE0"/><text x="90" y="120" font-size="17" fill="#fff" text-anchor="middle">C3</text>
+    <circle cx="150" cy="114" r="26" fill="#4CC27A"/><text x="150" y="120" font-size="17" fill="#fff" text-anchor="middle">D3</text>
+    <circle cx="210" cy="140" r="26" fill="#D9B43A"/><text x="210" y="146" font-size="17" fill="#fff" text-anchor="middle">E3</text>
+    <rect x="8" y="204" width="224" height="32" rx="8" fill="#2A3440"/><text x="120" y="226" font-size="17" fill="#E8E8E8" text-anchor="middle">Done</text>
+  </g>
+  <text x="420" y="20" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">2. Drums</text>
+  <text x="420" y="304" font-size="11" fill="#555" text-anchor="middle">Tap 2, 3 or 4 for the number of drums.</text>
+  <text x="420" y="318" font-size="11" fill="#555" text-anchor="middle">Tap a drum to change its note.</text>
+
+  <!-- ============ 3. Note editor ============ -->
+  <g transform="translate(570,40)">
+    <rect x="-6" y="-6" width="252" height="252" rx="18" fill="#2b2b2b"/>
+    <rect width="240" height="240" rx="12" fill="#101418"/>
+    <text x="120" y="20" font-size="12" fill="#8A949E" text-anchor="middle">drum 2 of 4 - left middle</text>
+    <text x="120" y="74" font-size="42" font-weight="bold" fill="#3D8BE0" text-anchor="middle">C3</text>
+    <rect x="8" y="88" width="108" height="56" rx="8" fill="#2A3440"/><text x="62" y="128" font-size="40" fill="#E8E8E8" text-anchor="middle">−</text>
+    <rect x="124" y="88" width="108" height="56" rx="8" fill="#2A3440"/><text x="178" y="128" font-size="40" fill="#E8E8E8" text-anchor="middle">+</text>
+    <rect x="8" y="150" width="108" height="48" rx="8" fill="#2A3440"/><text x="62" y="180" font-size="16" fill="#E8E8E8" text-anchor="middle">octave −</text>
+    <rect x="124" y="150" width="108" height="48" rx="8" fill="#2A3440"/><text x="178" y="180" font-size="16" fill="#E8E8E8" text-anchor="middle">octave +</text>
+    <rect x="8" y="204" width="224" height="32" rx="8" fill="#FFB347"/><text x="120" y="226" font-size="17" fill="#2A1A00" text-anchor="middle">Done</text>
+  </g>
+  <text x="690" y="20" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">3. Note editor</text>
+  <text x="690" y="304" font-size="11" fill="#555" text-anchor="middle">− / + changes a semitone (hold to repeat).</text>
+  <text x="690" y="318" font-size="11" fill="#555" text-anchor="middle">Each tap plays the new note.</text>
+</svg>

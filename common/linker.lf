@@ -1,0 +1,7 @@
+# The hit detector runs on every IMU sample (~900 Hz). Keep its code and
+# constants in internal RAM, so Wi-Fi on the other core can't push them out of
+# the shared flash cache and make the IMU task late.
+[mapping:tp_hitdet]
+archive: libcommon.a
+entries:
+    tp_hitdet (noflash)

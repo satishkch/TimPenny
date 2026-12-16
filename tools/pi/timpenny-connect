@@ -1,0 +1,6 @@
+#!/bin/sh
+# timpenny-connect: link the Hub's MIDI to the running FluidSynth.
+# Run by the udev rule in docs/host-audio-pi.md each time the Hub is plugged
+# in. FluidSynth's midi.autoconnect only links devices present when it starts.
+sleep 2
+/usr/bin/aconnect TimPenny 'FLUID Synth' 2>/dev/null || true

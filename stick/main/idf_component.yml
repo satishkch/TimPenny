@@ -1,0 +1,5 @@
+dependencies:
+  idf: ">=5.5"
+  # Display + touch controller of the 3.49 V2 (same driver as the V2 demo).
+  espressif/esp_lcd_axs15231b: "^1.0.1"
+  lvgl/lvgl: "^9.2.0"
